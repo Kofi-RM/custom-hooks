@@ -1,6 +1,7 @@
 import usePagination from "./usePagination";
 import ItemMaker from "./ItemMaker";
 import { useState } from "react";
+import Button from "./Button";
 
 export default function PaginationDemo() {
     const [itemPerPage, setItemPerPage] = useState(10)
@@ -14,10 +15,18 @@ export default function PaginationDemo() {
         setItemPerPage(Number(e.target.value))
         console.log(e.target.value)
     }
+
+    const prevPage = () => {
+        if (paginationValues.canPrevPage) paginationValues.prevPage()
+    }
+
+    const nextPage = () => {
+        if (paginationValues.canNextPage) paginationValues.nextPage()
+    }
     return (
         <>
         <h1>Pagination Demo</h1>
-        <div className = "flex ">
+        <div className = "flex justify-around ">
         <div>
         <p>Items per page</p>
         <select value = {itemPerPage}onChange= {setItemPerPageFunction}name="itemsPerPage" id="itemsPerPage">
@@ -30,6 +39,9 @@ export default function PaginationDemo() {
         <p>Total Items:{paginationProps.totalItems}</p>
         </div>
         <ItemMaker startIndex = {paginationValues.startIndex} itemsOnCurrentPage = {paginationProps.itemsPerPage} />
+
+        <Button name = "Previous Page" handler={prevPage}/>
+        <Button name = "Next Page" handler = {nextPage} />
         </>
     )
 }
