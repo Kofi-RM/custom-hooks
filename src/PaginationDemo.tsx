@@ -94,6 +94,7 @@ export default function PaginationDemo() {
                 <p>Showing items {paginationValues.startIndex + 1} - {paginationValues.endIndex + 1} (Total on this page: {paginationValues.itemsOnCurrentPage})</p>
                 <PageButton activePage={activePage} handler={handlePageButton} totalPages={paginationValues.totalPages} />
             </div>
+            <hr className = "m-4"></hr>
         </>
     )
 }

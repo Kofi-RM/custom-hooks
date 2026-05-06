@@ -7,7 +7,7 @@ import DebounceDemo from './DebounceDemo.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* <PaginationDemo/> */}
+    <PaginationDemo/>
     <DebounceDemo/>
   </StrictMode>,
 )
