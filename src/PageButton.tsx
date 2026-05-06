@@ -12,7 +12,7 @@ export default function PageButton({totalPages, handler, activePage}:PageButtonP
         {Array.from({length: totalPages}, (_, i) => { 
         const page = i + 1;
         return (
-            <button value = {i+ 1} onClick = {() => handler(page)} className = "mx-2 w-10 border hover:cursor-pointer hover:bg-gray-300"key = {i + 1000}>{i + 1}</button>
+            <button  value = {i+ 1} onClick = {() => handler(page)} className = {`mx-2 w-10 border hover:cursor-pointer hover:bg-gray-300 ${activePage === page ? "bg-blue-700": ""}`}key = {i + 1000}>{i + 1}</button>
         )})}
         </div>
     )

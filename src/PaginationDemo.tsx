@@ -1,6 +1,6 @@
 import usePagination from "./usePagination";
 import ItemMaker from "./ItemMaker";
-import { useState, type InputEventHandler, type ReactEventHandler } from "react";
+import { useEffect, useState, type InputEventHandler, type ReactEventHandler } from "react";
 import Button from "./Button";
 import PageButton from "./PageButton";
 
@@ -11,7 +11,7 @@ export default function PaginationDemo() {
 
 
 
-    const paginationProps = { itemsPerPage: itemPerPage, initialPage: 1, totalItems: 80 }
+    const paginationProps = { itemsPerPage: itemPerPage, initialPage: 1, totalItems: 85 }
     const paginationValues = usePagination(paginationProps)
     const [activePage, setActivePage] = useState(1);
 
@@ -31,6 +31,7 @@ export default function PaginationDemo() {
             setPageValue(p);
             paginationValues.setPageNumber(p)
             setActivePage(p)
+            console.log(p)
         } else {
             setPageValue("")
             paginationValues.setPageNumber(1)
@@ -45,12 +46,27 @@ export default function PaginationDemo() {
     }
 
     const prevPage = () => {
-        if (paginationValues.canPrevPage) paginationValues.prevPage()
+        if (paginationValues.canPrevPage) {
+            paginationValues.prevPage()
+             setActivePage(activePage - 1)
+        setPageValue(Number(pageValue) - 1)
     }
+}
 
     const nextPage = () => {
-        if (paginationValues.canNextPage) paginationValues.nextPage()
+        if (paginationValues.canNextPage) {
+            paginationValues.nextPage()
+               setActivePage(activePage + 1)
+        setPageValue(Number(pageValue) + 1)
+
     }
+    }
+    if (Number(pageValue) > paginationValues.totalPages) {
+        const pages = paginationValues.totalPages
+        setPageValue(pages)
+        paginationValues.setPageNumber(pages)
+    }
+    console.log(paginationValues.itemsOnCurrentPage)
     return (
         <>
             <h1>Pagination Demo</h1>
@@ -66,7 +82,7 @@ export default function PaginationDemo() {
                 </div>
                 <p>Total Items:{paginationProps.totalItems}</p>
             </div>
-            <ItemMaker startIndex={paginationValues.startIndex} itemsOnCurrentPage={paginationProps.itemsPerPage} />
+            <ItemMaker startIndex={paginationValues.startIndex} itemsOnCurrentPage={paginationValues.itemsOnCurrentPage} />
             <div className="flex justify-around">
                 <Button name="Previous Page" handler={prevPage} />
                 <p>Page

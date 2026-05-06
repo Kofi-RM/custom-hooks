@@ -11,13 +11,13 @@ console.log(startIndex)
         items.push(x)
     }
     console.log(items)
-
+    console.log(itemsOnCurrentPage)
     return (
         <div>
-        {/* {items.map((index) => <p>Item {index}</p>)} */}
-        {Array.from({length: itemsOnCurrentPage}, (_, i) => (
+        {items.map((index) => <p>Item {index}</p>)}
+        {/* {Array.from({length: itemsOnCurrentPage}, (_, i) => (
             <p key = {i}>Item {i + 1}</p>
-        ))}
+        ))} */}
         </div>
 
     )
