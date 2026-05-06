@@ -14,7 +14,10 @@ console.log(startIndex)
 
     return (
         <div>
-        {items.map((index) => <p>Item {index}</p>)}
+        {/* {items.map((index) => <p>Item {index}</p>)} */}
+        {Array.from({length: itemsOnCurrentPage}, (_, i) => (
+            <p key = {i}>Item {i + 1}</p>
+        ))}
         </div>
 
     )
