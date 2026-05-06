@@ -1,0 +1,24 @@
+
+
+type ItemProps = {itemsOnCurrentPage:number, startIndex:number
+
+}
+export default function ItemMaker({startIndex, itemsOnCurrentPage}:ItemProps) {
+
+    let items: number[] = [];
+console.log(startIndex)
+    for(let x = startIndex + 1; x < itemsOnCurrentPage + startIndex + 1; x++) {
+        items.push(x)
+    }
+    console.log(items)
+
+    return (
+        <div>
+        {items.map((index) => <p>Item {index}</p>)}
+        </div>
+
+    )
+
+
+
+}
